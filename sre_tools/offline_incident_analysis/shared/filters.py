@@ -30,6 +30,7 @@ except ImportError:
 from mcp.types import TextContent, Tool
 
 from sre_tools.utils import format_timestamp, read_json_file, read_tsv_file, truncate_string
+from .time_utils import _parse_time
 
 
 def _build_k8_object_filter_mask(

@@ -43,6 +43,46 @@ from ..shared import (
 )
 
 
+# =============================================================================
+# K8s Spec Change Analysis
+# =============================================================================
+
+# Fields to ignore when computing spec diffs (these cause "churn" without meaningful changes)
+_IGNORE_SPEC_FIELDS = {
+    "resourceVersion",
+    "managedFields",
+    "generation",
+    "uid",
+    "selfLink",
+    "creationTimestamp",
+    "time",
+    "lastTransitionTime",
+    "lastUpdateTime",
+    "lastProbeTime",
+    "lastHeartbeatTime",
+    "observedGeneration",
+    "containerStatuses",
+    "conditions",
+    "podIP",
+    "podIPs",
+    "hostIP",
+    "startTime",
+    "status",  # Status is often ephemeral
+}
+
+# Annotations that are timestamp-related
+_IGNORE_ANNOTATIONS = {
+    "endpoints.kubernetes.io/last-change-trigger-time",
+    "kubectl.kubernetes.io/last-applied-configuration",
+    "deployment.kubernetes.io/revision",
+}
+
+_PRESERVE_TIMESTAMP_KEYS = {
+    # Useful lifecycle evidence; do not drop just because it contains "timestamp".
+    "deletiontimestamp",
+}
+
+
 def _clean_spec_for_diff(obj: Any, path: str = "") -> Any:
     """Recursively clean a spec object, removing fields that cause churn."""
     if isinstance(obj, dict):

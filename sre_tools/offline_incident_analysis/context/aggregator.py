@@ -383,7 +383,7 @@ async def _get_context_contract(args: dict[str, Any]) -> list[TextContent]:
                 alerts_data = json.loads(alert_result[0].text)
 
                 # Filter alerts related to this entity
-                related_alerts = [a for a in alerts_data if entity_name.lower() in str(a).lower()]
+                related_alerts = [a for a in alerts_data if entity_short_name.lower() in str(a).lower()]
 
                 result["alerts"] = {
                     "total_alerts": len(alerts_data),
